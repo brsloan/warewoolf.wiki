@@ -1,0 +1,6 @@
+WareWoolf allows you to view several word counts:
+* Entire project word count
+* Chapter word count
+* Session word count
+
+It also allows you to enter a word count goal, and it will then show you a progress bar which turns from red to green as you approach your goal.
