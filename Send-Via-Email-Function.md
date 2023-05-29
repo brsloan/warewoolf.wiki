@@ -1,6 +1,8 @@
-# Sending Via Email
+# Why
 
 WareWoolf has a built-in function for emailing drafts to yourself as an easy means of backup and file transfer. This is because it is designed for ease of use in a standalone [writerDeck](https://www.reddit.com/r/writerDeck/) in which the user may not have access to any other software.
+
+# How
 
 WareWoolf currently only supports sending emails through Gmail. To do this, you have to create an App Password for your gmail account (on the Gmail website: https://support.google.com/accounts/answer/185833?hl=en) and then use that password when you send emails through WareWoolf.
 
