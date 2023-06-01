@@ -49,21 +49,6 @@ To move a chapter up or down in the list, press **CTRL** + **SHIFT** + **Up** or
 
 Pressing **ALT** will reveal the file menu. Here you can import, export, compile, or use many other tools, all easily accessible without a mouse by navigating the menus with the **Arrow Keys** and **Escape**. In addition to the usual find/replace, spellcheck, etc., there is a simple Outliner with word count breakdowns for each chapter and a fields for writing summaries.
 
-## Import/Export Tools
+## Installation or Running/Building From Source
 
-WareWoolf makes it easy to combine multiple files, edit and style them, and export them as a document in standard manuscript format.
-
-It is designed especially to work well for those who write first drafts in plain-text-based workflows, as is common with distraction-free writing devices such as the Astrohaus Freewrite, Alphasmart Neo, or various stripped-down applications.
-
-## Installation
-
-Binaries of the current release for Windows, Debian AMD64, and Debian ARM64 (Raspberry Pi) are available in the [releases page](https://github.com/brsloan/warewoolf/releases).
-
-## Run or Build From Source
-
-This app was built using Electron Forge. To run it from source...
-
-* You must first have [Node.js](https://nodejs.dev/en/learn/how-to-install-nodejs/) installed.
-* Run "npm install" in the WareWoolf source code directory to install the dependencies using the Node Package Manager, or however you like.
-* Then you can simply use command "npm start" to run the program.
-* To make a binary, "npm run make". See the [Electron Forge documentation](https://www.electronforge.io/) for instructions on how to alter the package.json file for making binaries for different systems, but basically in the "makers" property of the "forge" object in the package.json file, there is an array of different makers for producing different binaries. The "@electron-forge/maker-squirrel" is for producing a Windows binary, the maker-deb for Debian, and the maker-rpm for Redhat. To produce one, delete the other two from the file before running "npm run make". You will find the binary in the "out" folder. 
+Please see [Where to Download and Install WareWoolf](https://github.com/brsloan/warewoolf/wiki/Where-to-Download-and-Install-WareWoolf) and [How To Build From Source Code](https://github.com/brsloan/warewoolf/wiki/How-To-Build-From-Source-Code).
