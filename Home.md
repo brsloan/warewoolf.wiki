@@ -47,7 +47,7 @@ To move a chapter up or down in the list, press **CTRL** + **SHIFT** + **Up** or
 
 ## File Menu
 
-Pressing **ALT** will reveal the file menu. Here you can import, export, compile, or use many other tools, all easily accessible without a mouse by navigating the menus with the **Arrow Keys** and **Escape**. In addition to the usual find/replace, spellcheck, etc., there is a simple Outliner with word count breakdowns for each chapter and a fields for writing summaries.
+Pressing **ALT** will reveal the file menu. Here you can import, export, compile, or use many other tools, all easily accessible without a mouse by navigating the menus with the **Arrow Keys** and **Escape**.
 
 ## Installation or Running/Building From Source
 
