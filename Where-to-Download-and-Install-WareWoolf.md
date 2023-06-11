@@ -1,14 +1,16 @@
 To download installation files, please go to WareWoolf's [Github Release Page](https://github.com/brsloan/warewoolf/releases) and click "Assets" to access the list of available files.
 
-* [warewoolf_0.9.0_Windows_64.zip](https://github.com/brsloan/warewoolf/releases/download/v0.9.0/warewoolf_0.9.0_Windows_64.zip)
+If you are unsure which version to use, here is a quick guide:
+
+* warewoolf_[version number]_Windows_x64.zip
 
    This is for Windows. Extract the zip and run .exe file to install.
 
-* [warewoolf_0.9.0_amd64.deb](https://github.com/brsloan/warewoolf/releases/download/v0.9.0/warewoolf_0.9.0_amd64.deb) 
+* warewoolf_[version number]_amd64.deb 
 
    For Debian Linux (ubuntu, etc.)
 
-* [warewoolf_0.9.0_arm64.deb](https://github.com/brsloan/warewoolf/releases/download/v0.9.0/warewoolf_0.9.0_arm64.deb) 
+* warewoolf_[version number]_arm64.deb 
 
    For Debian Linux on Arm64 devices, such as the Raspberry Pi
 
