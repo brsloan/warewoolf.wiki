@@ -1,7 +1,7 @@
 # WareWoolf Introduction
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/brsloan/warewoolf/main/src/assets/logo.png" style="width: 280px"/>
+	<img src="https://raw.githubusercontent.com/brsloan/warewoolf/main/src/assets/warewoolf_logo_small.png" style="width: 280px"/>
 </p>
 <p align="center">v1.0.0</p>
 <p align="center">"The only writing software I use." -Virginia Woolf</p>
