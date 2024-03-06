@@ -19,8 +19,6 @@ Dark Mode:
 Light Mode:
  ![screenshot of program described](https://raw.githubusercontent.com/brsloan/warewoolf/main/src/assets/screenshot_lightmode.png?raw=true "WareWoolf")
 
-For a more in-depth overview of WareWoolf, please see [the Wiki](https://github.com/brsloan/warewoolf/wiki).
-
 ## Features
 
 * All-keyboard navigation designed for pleasant use without a mouse.
