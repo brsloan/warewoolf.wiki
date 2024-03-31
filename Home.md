@@ -19,8 +19,6 @@ Dark Mode:
 Light Mode:
  ![screenshot of program described](https://raw.githubusercontent.com/brsloan/warewoolf/main/src/assets/screenshot_lightmode.png?raw=true "WareWoolf")
 
-For a more in-depth overview of WareWoolf, please see [the Wiki](https://github.com/brsloan/warewoolf/wiki).
-
 ## Features
 
 * All-keyboard navigation designed for pleasant use without a mouse.
@@ -57,10 +55,6 @@ This app was built using Electron Forge. To run it from source...
 * Run "npm install" in the WareWoolf source code directory to install the dependencies using the Node Package Manager, or however you like.
 * Then you can simply use command "npm start" to run the program.
 * To make a binary, "npm run make". See the [Electron Forge documentation](https://www.electronforge.io/) for instructions on how to alter the package.json file for making binaries for different systems, but basically in the "makers" property of the "forge" object in the package.json file, there is an array of different makers for producing different binaries. The "@electron-forge/maker-squirrel" is for producing a Windows binary, the maker-deb for Debian, and the maker-rpm for Redhat. To produce one, delete the other two from the file before running "npm run make". You will find the binary in the "out" folder.  
-
-## Documentation
-
-For a more in-depth overview of WareWoolf, please see [the Wiki](https://github.com/brsloan/warewoolf/wiki).
 
 ## Status
 
