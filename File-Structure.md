@@ -1,5 +1,3 @@
-# File Structure
-
 WareWoolf saves its projects as plain text markdown files so they are human readable and archival. (That is, if someone found your files in 100 years and WareWoolf no longer existed, they could still just open the .txt files and have perfectly readable copies of your work.) It uses a specific variant of Markdown created for WareWoolf, called MarkdownFic. More on that in the "MarkdownFic" chapter of this wiki.
 
 There is a primary .woolf project file which holds your notes and metadata, and individual .txt files for each chapter in a subdirectory.
