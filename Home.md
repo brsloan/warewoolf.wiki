@@ -3,7 +3,7 @@
 <p align="center">
 	<img src="https://raw.githubusercontent.com/brsloan/warewoolf/main/src/assets/warewoolf_logo_small.png" style="width: 280px"/>
 </p>
-<p align="center">v2.0.0</p>
+<p align="center">v2.3.0</p>
 <p align="center">"The only writing software I use." -Virginia Woolf</p>
 
 WareWoolf is designed for one thing: writing fiction. It is intentionally simplified: you cannot change the font, line spacing, or color. But it has everything you need to organize, edit, and revise a novel--and you don't even need a mouse.
@@ -23,20 +23,25 @@ Light Mode:
 
 * All-keyboard navigation designed for pleasant use without a mouse.
 * Distraction-free writing: Each of the three panels can be toggled on/off at the press of a button. Write with only your manuscript visible.
-* Plain text import/conversion tools
+* Separate Chapter Notes and Project Notes, toggleable side-by-side with the editor.
+* Plain text and .docx import/conversion tools
    * Options to parse a simplified version of Markdown (MarkdownFic) or interpret custom markers for detecting italics, headings, etc.
-   * Detect custom strings marking chapter breaks or break text into chapters at each heading, etc.
+   * Detect custom strings marking chapter breaks, or break a document into chapters at each heading (plaintext or .docx).
+   * Supports bullet and numbered lists, alongside the usual headings, bold/italic/underline/strikethrough, blockquotes, and footnotes.
 * Easily re-order chapters and automatically re-number them in headings after doing so ("Chapter One," "Chapter Two," etc.)
-* Compile chapters into single manuscript or export into individual files for each chapter
-* Send Via Email: Email drafts of individual chapters or the entire manuscript to yourself at the press of a button.
+* Reference section for material (character notes, research, deleted scenes, etc.) you want to keep in the project but excluded from word counts and compiling.
+* Corkboard: a visual index-card planning tool with colors, checkmarks, and configurable board divisions (acts, parts, etc.), saved as a plain-text outline you can edit by hand.
+* Compile chapters into a single manuscript or export into individual files for each chapter, in .docx, .txt, .mdfc, .md, .html, or .epub.
+* Send Via Email: Email drafts of individual chapters or the entire manuscript to yourself at the press of a button. Saved email passwords are protected by your OS's system keystore, with an optional passphrase for an extra layer.
 * Built In File Manager: Rename, delete, copy, move, and organize files within WareWoolf (for use in a writerDeck).
 * Built In Wi-Fi Manager: turn wi-fi on/off, connect to new networks, etc. (Linux only, for use in a writerDeck).
+* Battery Display: shows remaining charge in the corner of the screen (Linux only, for use in a writerDeck).
 * Word Counts / Goal: See total count, chapter count, session count, and set a goal to see a progress bar showing how close you are to completion.
 * Each chapter is saved as an individual file only loaded when you are working on that chapter. This keeps very long novels from slowing the application at all, even with low-memory computers such as a Raspberry Pi.
-* Outliner (very simple as is, but plan to improve drastically)
+* Simple Outliner, listing each chapter's word count and a summary field, spreadsheet-style.
 * Adjust width of text editor and how large text is displayed.
 * Spellcheck, but it must be run after writing (no form of auto-correct or red squiggles or godawful grammar advice).
-* Word .docx support for import/export
+* Word .docx support for import/export, including automatic manuscript-format title pages.
 * Auto-saving and auto-backup options
 * Saves chapters as .txt files with light Markdown-style formatting, so even if WareWoolf disappears you will always be able to read/edit the documents you create with it. This is also widely considered the most "archival" file format, so people will still be able to open your files in 100 years (if people still read then).
 
@@ -57,6 +62,33 @@ This app was built using Electron Forge. To run it from source...
 * To make a binary, "npm run make". See the [Electron Forge documentation](https://www.electronforge.io/) for instructions on how to alter the package.json file for making binaries for different systems, but basically in the "makers" property of the "forge" object in the package.json file, there is an array of different makers for producing different binaries. The "@electron-forge/maker-squirrel" is for producing a Windows binary, the maker-deb for Debian, and the maker-rpm for Redhat. To produce one, delete the other two from the file before running "npm run make". You will find the binary in the "out" folder.  
 
 ## Status
+
+On the dev branch right now, ahead of the v2.3.0 release: a big correctness/stability pass across nearly every module (crash fixes, silent-data-loss fixes, an XSS fix in the reference/trash chapter list, and hundreds of new automated tests), plus macOS Apple Silicon builds and release-workflow fixes.
+
+2026-09-03: v2.3.0! Changes made:
+* Bullets and numbered lists, in the editor, MarkdownFic, and every export/compile format (.docx, .html, .md, plain text)
+* Email passwords are now protected by your OS's system keystore (or an optional passphrase), replacing the old lightweight encryption
+* Indent All Paragraphs and Center All Headings tools
+* Find/Replace "whole word only" option
+* Import can label chapters from the filename or the first line
+* Various bug fixes (footnote anchors, docx list numbering, backup dialog)
+* Automated GitHub Actions build/release workflow
+
+2025-10-09: v2.2.1 patch. Bug fixes for new-project creation and chapter indexing; backup progress is now shown while it runs.
+
+2025-10-08: v2.2.0! Changes made:
+* EPUB export, compile, and email support
+* Reference section: chapters you can move out of the main manuscript (excluded from word counts/compiling) without deleting them
+* Chapter Notes and Project Notes are now separate, toggleable panels
+* Corkboard bug fixes (including a Windows-specific crash) and corkboard export support
+* Delete confirmation flow for chapters
+
+2025-09-28: v2.1.0! Changes made:
+* Corkboard: a new visual planning tool with index cards, colors, checkmarks, and board divisions
+* Markdown and HTML export/compile support
+* Battery monitor (Linux), togglable in Settings
+* Native file-association opening on Windows/Linux
+* Send via Email now supports .md and .html attachments
 
 2024-03-30: v2.0.0! I know that's a quick version jump, but this has some fundamental changes, primarily the switch to saving chapters as plain text .txt files with MarkdownFic markdown for formatting. This is better than the previous ".pup" json files because even if you and WareWoolf both die and your tech illiterate uncle is your executor, he will still be able to open the .txt chapter files of your manuscript and publish it so that history can remember you as the genius no one recognized while you were alive. Also you can edit them in any other text editor and as long you don't change the filename WareWoolf will load them as normal. Changes Made:
 * Completely new MarkdownFic parsing algorithm (about 1000x faster)
