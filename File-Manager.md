@@ -1,6 +1,6 @@
-WareWoolf's built-in File Manager will be of little use on desktop computers where you already have a proper file manager, but it is very handy for using WareWoolf in a writerDeck.
+WareWoolf's built-in File Manager will be of little use on desktop computers where you already have a proper file manager, but it is very handy for using WareWoolf in a [writerDeck](Using-WareWoolf-For-A-WriterDeck).
 
-It works as you would generally expect a file manager to work, with copying, cutting, and pasting files via the usual Ctrl+C, Ctrl+X, and Ctrl+V shortcuts. There are buttons for creating a new folder, renaming a file, and deleting a file.
+It works as you would generally expect a file manager to work, with copying, cutting, and pasting files via the usual **Ctrl+C**, **Ctrl+X**, and **Ctrl+V** shortcuts. There are buttons for creating a new folder, renaming a file, and deleting a file.
 
 If you select multiple files to rename at once, it will append a number at the end of each filename to differentiate them. If they are of different file extensions, each file will retain its original file extension but be numbered in the same sequence.
 

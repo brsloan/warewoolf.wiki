@@ -1,3 +1,5 @@
 This tool does what it sounds like: it detects any text styled as a heading and splits the file at that line, creating a new chapter with that heading as the title.
 
-It is useful, for instance, if you wanted to copy all of the novel Frankenstein from [Project Gutenberg](https://gutenberg.org/) and paste it into WareWoolf for an example novel, and did not want to have to manually go through and divide the chapters into their own WareWoolf chapters.
+It is useful, for instance, if you wanted to copy all of the novel *Frankenstein* from Project Gutenberg and paste it into WareWoolf for an example novel, and did not want to have to manually go through and divide the chapters into their own WareWoolf chapters.
+
+If you are bringing the book in from a file rather than pasting it, the [Import](Importing-Plaintext-Files) tool can split it as it reads--at Heading 1 styles in a .docx, or at a heading level of your choosing in [HTML and EPUB](Importing-HTML-and-EPUB).

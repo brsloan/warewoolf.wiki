@@ -1,10 +1,12 @@
 ## How Do You Use It?
 
-You create cards on a digital corkboard, each representing a chapter or scene. Each card has a title and description, and can be optionally given a color and checked off as completed. (For instance, you might check off each scene as you write them.) Then you can shift the cards around to re-order them. There are also "board divisions", dotted lines that divide the cards into equal groups. You can make as many divisions as you like, including one, meaning one continuous group. If you are writing a five-act play, you would use five divisions so that you can visually see each act as its own group of cards. Alternatively, you may think in terms of three acts (beginning, middle, end) and use three divisions to get a quick sense of the progression of your novel. Altering the number of divisions does not change your cards--only how they are presented--so you can try different ways of viewing and thinking about your work.
+You create cards on a digital corkboard, each representing a chapter or scene. Each card has a title and description, and can be optionally given a color and checked off as completed. (For instance, you might check off each scene as you write them.) Then you can shift the cards around to re-order them.
+
+There are also "board divisions", dotted lines that divide the cards into equal groups. You can make as many divisions as you like, including one, meaning one continuous group. If you are writing a five-act play, you would use five divisions so that you can visually see each act as its own group of cards. Alternatively, you may think in terms of three acts (beginning, middle, end) and use three divisions to get a quick sense of the progression of your novel. Altering the number of divisions does not change your cards--only how they are presented--so you can try different ways of viewing and thinking about your work.
 
 When you save your corkboard, it saves as a plain text document called "project_corkboard.txt" in the same directory as your chapters, which can double as an outline even without the corkboard. That also means you can write an outline in any text editor, and if you follow the simple markdown structure required, you can paste it into your corkboard file and it will automatically render as a visual corkboard in WareWoolf.
 
-(FUN FACT: This is also available as an independent, online tool at https://brsloan.github.io/markdown-corkboard/.)
+(FUN FACT: This is also available as an independent, online tool at <https://brsloan.github.io/markdown-corkboard/>.)
 
 ## What Is This Special Markdown Document Structure?
 
@@ -53,20 +55,24 @@ That's it!
 ## Shortcuts
 
 ### Navigation
-Move Between Cards - **Cmd/Ctrl + Arrows**
+
+* Move Between Cards — **Cmd/Ctrl + Arrows**
 
 ### Alteration
-Move Selected Card - **Cmd/Ctrl + Shift + Arrows**
-Insert Card - **Cmd/Ctrl + I or Cmd/Ctrl + N**
-Delete Card - **Cmd/Ctrl + Delete/Backspace**
-Mark Card Finished - **Cmd/Ctrl + Enter**
-Color Card - **Cmd/Ctrl + [1-9]**
-Clear Color - **Cmd/Ctrl + 0**
+
+* Move Selected Card — **Cmd/Ctrl + Shift + Arrows**
+* Insert Card — **Cmd/Ctrl + I** or **Cmd/Ctrl + N**
+* Delete Card — **Cmd/Ctrl + Delete/Backspace**
+* Mark Card Finished — **Cmd/Ctrl + Enter**
+* Color Card — **Cmd/Ctrl + [1-9]**
+* Clear Color — **Cmd/Ctrl + 0**
 
 ### Presentation
-Add Board Divisions - **Cmd/Ctrl + >**
-Remove Board Divisions - **Cmd/Ctrl + <**
-Change Card Size - **Cmd/Ctrl + - or +**
+
+* Add Board Divisions — **Cmd/Ctrl + >**
+* Remove Board Divisions — **Cmd/Ctrl + <**
+* Change Card Size — **Cmd/Ctrl + -** or **+**
 
 ### Most Important
-Save Changes - **Cmd/Ctrl + S**
+
+* Save Changes — **Cmd/Ctrl + S**
