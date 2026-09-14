@@ -78,15 +78,15 @@ curl -fsSLO https://raw.githubusercontent.com/brsloan/warewoolf/main/scripts/set
 less setup-writerdeck.sh
 ```
 
-(Press `q` to leave `less`.) You should never run a script from the internet with `sudo` in it without at least skimming it. This one is a few hundred lines with comments on every step.
+(Press `q` to leave `less`.) Reading the source is the only real check on a script you are about to give `sudo` to. Nothing the script prints about itself, including the dry run below, can substitute for it, because a script that meant you harm would print whatever you wanted to hear. This one is a few hundred lines with comments on every step, and it is short on purpose.
 
-### 4. See what it will do
+### 4. Preview it on your machine
 
 ```sh
 bash setup-writerdeck.sh --dry-run
 ```
 
-This prints every command and every file it would write, and changes nothing. It runs on any machine, so you can read the plan on your laptop first.
+Once you trust the script, this shows what it will do on *this* machine: which architecture it detected, which release it will fetch, what it will write to `~/.xinitrc` and `~/.bash_profile` with your username filled in, and whether it thinks a desktop is installed. It changes nothing, and it runs on any machine, so you can see the plan on your laptop first. It is a preview, not a proof: it is the script describing itself.
 
 ### 5. Run it
 
