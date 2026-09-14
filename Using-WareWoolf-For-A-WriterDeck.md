@@ -280,7 +280,7 @@ WareWoolf should open full screen, alone, with no desktop. Close it (Ctrl+Shift+
 
 ### 7. Start X at login: `~/.bash_profile`
 
-`~/.bash_profile` runs every time you log in. This block runs `startx` only when you are logging in at the first console of the machine itself, so an SSH login or a second console still gives you a normal shell:
+`~/.bash_profile` runs every time you log in. This block runs `startx` only when you are logging in at the first console of the machine itself, so an SSH login still gives you a normal shell:
 
 ```sh
 cat >> ~/.bash_profile <<'EOF'
@@ -332,7 +332,6 @@ sudo raspi-config nonint do_netconf 2
 Everything on the Pi is still there behind WareWoolf. To reach it:
 
 * **Close WareWoolf** with Ctrl+Shift+X, and you land at a shell prompt on the console (unless you chose poweroff-on-exit). `startx` reopens WareWoolf.
-* **Press Ctrl+Alt+F2** at any time for a second console, with WareWoolf still running on the first. Ctrl+Alt+F1 goes back to it.
 * **SSH in** from another computer.
 
 ### Rebooting and shutting down
@@ -371,7 +370,7 @@ The `xset` lines in `~/.xinitrc` stop X from blanking the screen after ten minut
 
 **It logs in but just sits at a shell prompt.** The `~/.bash_profile` block is missing or not running. Check `cat ~/.bash_profile`, and that you are on the first console (`tty` should print `/dev/tty1`). If you have a `~/.profile` but Bash is finding a `~/.bash_profile` you did not expect, remember Bash reads only the first of `~/.bash_profile`, `~/.bash_login`, `~/.profile` that exists.
 
-**`startx` gives a black screen and returns.** Run `cat ~/.local/share/xorg/Xorg.0.log | grep EE` for X errors. If X starts but WareWoolf does not, run `warewoolf` from a second console (Ctrl+Alt+F2, after `export DISPLAY=:0`) to see what it prints. A "sandbox" error means the Chromium sandbox could not start; that should not happen on Pi OS, but `sudo chmod 4755 /usr/lib/warewoolf/chrome-sandbox` is the standard fix.
+**`startx` gives a black screen and returns.** Run `cat ~/.local/share/xorg/Xorg.0.log | grep EE` for X errors. If X starts but WareWoolf does not, SSH in from another computer and run `DISPLAY=:0 warewoolf` to see what it prints. A "sandbox" error means the Chromium sandbox could not start; that should not happen on Pi OS, but `sudo chmod 4755 /usr/lib/warewoolf/chrome-sandbox` is the standard fix.
 
 **WareWoolf closes and immediately reopens.** `~/.bash_profile` has `exec startx` in it. Remove the `exec`, as in step 7.
 
