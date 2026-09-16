@@ -120,7 +120,7 @@ On Windows, Check For Updates can now download and install the update in place: 
 > Minimum OS requirements since v2.4.0: Debian 11 "Bullseye" or newer (including Raspberry Pi OS Bullseye/Bookworm), 64-bit Windows 10 or newer, and macOS 13 "Ventura" or newer--or the MacOS Legacy build for 10.15 through 12. There are no longer builds for 32-bit Windows or 32-bit (armv7l) Raspberry Pi OS.
 
 > [!WARNING]
-> The Wi-Fi Manager uses nmcli/Network Manager, which Raspberry Pi OS does not have installed/enabled by default. You will have to install network-manager and enable it in raspi-config for this function to work. You may need to update raspi-config to be able to enable Network-Manager.
+> The Wi-Fi Manager uses nmcli/NetworkManager. Raspberry Pi OS Bookworm (October 2023) and newer use NetworkManager already; on Bullseye you will have to install network-manager and enable it in raspi-config (Advanced Options > Network Config), updating raspi-config first if that option is missing. The [writerDeck setup script](Using-WareWoolf-For-A-WriterDeck) can do this for you with `--network-manager`.
 
 ## Run or Build From Source
 
