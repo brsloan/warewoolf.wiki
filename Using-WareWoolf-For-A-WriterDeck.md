@@ -1,37 +1,10 @@
-WareWoolf runs happily on a desktop computer, but it was built for a writerDeck: a machine that does nothing but write. That is why it works without a mouse, why it can email drafts to you, and why on Linux it carries the few pieces of an operating system a writer still needs when there is no desktop behind it.
-
-This page explains what a writerDeck is, what WareWoolf gives you on one, and then, in two ways, how to turn a Raspberry Pi into a device that boots straight into WareWoolf. The quick way is a script that does every step for you. The long way lists every command so you can do it by hand, understand what the script did, or fix it when something goes wrong.
+WareWoolf is designed to work on a desktop computer, but its primary purpose is for use on a writerDeck. This is why it is optimized for use without a mouse and has built-in email functions.
 
 ## What Is a writerDeck?
 
 A writerDeck is a device dedicated specifically and solely to writing. Technically, a typewriter is an analog writerDeck. But usually we mean some sort of computerized word processor, such as the Astrohaus Freewrite or the Alphasmart Neo, to name two of the most popular mass-produced versions. But these tend to be either too expensive or too limited for many writers, so many of us build our own.
 
-The term "writerDeck" comes from "cyberDeck". People argue over what counts as a cyberDeck, but in practice it basically means "a weird cobbled together computer, usually without a mouse and usually homemade, often with a retro-futuristic, cyberpunk vibe." So a writerDeck is just a cyberDeck dedicated to writing.
-
 For more on writerDecks, see <https://www.writerdeck.org>.
-
-## Why Would Anyone Want One? Why Not Just Use a Computer?
-
-One major reason is distraction. If your writing machine is also your video watching machine, you may find it difficult to get much writing done. When you use a writerDeck, you can only do one thing: write.
-
-A second reason is pleasure. If a significant focus of your life is on writing, and much of your day is spent writing, then having a beautiful, dedicated device for doing it is very nice!
-
-A third reason is because they are fun to design and build.
-
-## What WareWoolf Does for a writerDeck
-
-On a machine with no desktop, WareWoolf's menu *is* the machine's interface. These are the pieces that exist for that situation. Most of them are Linux-only, because on Windows and Mac you already have a desktop for all of this.
-
-| Feature | Where | What it is for |
-| --- | --- | --- |
-| Full-screen kiosk window | Automatic on Linux | WareWoolf fills the screen with no title bar or borders, so a bare window manager is all it needs underneath. |
-| [Wi-Fi Manager](Wi‐Fi-Manager) | Tools > Wi-Fi Manager (Ctrl+W, Linux only) | Turn Wi-Fi on and off, see your connection and IP address, and join a new network with a password. Needs NetworkManager; see below. |
-| [Battery Display](Battery-Display) | File > Settings > Display Battery Charge (Linux only) | A small charge readout in the corner, turning red below 10%. |
-| File > Reboot | File menu (Linux only) | Restart the machine from inside WareWoolf, after the usual unsaved-changes prompt and auto-backup. See the end of this page. |
-| [File Manager](File-Manager) | File > File Manager (Ctrl+Shift+F) | Rename, move, copy, delete and unzip files without a desktop file browser. |
-| [Send Via Email](Send-Via-Email-Function) | File > Send via Email (Ctrl+Alt+E) | Back up a chapter, the compiled book, or the whole zipped project to your inbox at the end of a session. |
-| [Shortcut Helper](Shortcut-Helper) | Ctrl+H | Rebind any shortcut, including the odd keys a home-built keyboard sends. |
-| Check For Updates | Help > About | On Linux this hands you the new .deb to install yourself; see "Updating WareWoolf" below. |
 
 ## What You Need
 
@@ -43,18 +16,6 @@ On a machine with no desktop, WareWoolf's menu *is* the machine's interface. The
 
 The same recipe works on any Debian-family machine with no desktop, such as an old laptop with Debian installed and the desktop task left out. The only Pi-specific parts are `raspi-config` and the Imager, and the script falls back to the plain Debian way when `raspi-config` is not there.
 
-## The Basic Approach
-
-**OS with no desktop** + **display server** + **window manager** + **your app** = a single-app device.
-
-In this case, that means:
-
-```
-Raspberry Pi OS Lite + Xorg + Matchbox + WareWoolf
-```
-
-Xorg draws to the screen. Matchbox is a tiny window manager whose only job here is to give WareWoolf's window the keyboard. WareWoolf is started as the *last* thing X runs, so when you close it, X exits too, and you are back at a console (or the machine turns itself off, if you prefer).
-
 ## The Quick Way: The Setup Script
 
 The WareWoolf repository includes [`scripts/setup-writerdeck.sh`](https://github.com/brsloan/warewoolf/blob/main/scripts/setup-writerdeck.sh), which does every step in the manual section below.
@@ -65,44 +26,33 @@ Use the [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Choose **R
 
 ### 2. Log in
 
-Either at the Pi's own keyboard, or from another computer:
+Either at the Pi's own keyboard, or from another computer log in remotely using this command:
 
 ```sh
 ssh yourname@raspberrypi.local
 ```
 
-### 3. Download the script and read it
+### 3. Download the script
 
 ```sh
 curl -fsSLO https://raw.githubusercontent.com/brsloan/warewoolf/main/scripts/setup-writerdeck.sh
-less setup-writerdeck.sh
 ```
 
-(Press `q` to leave `less`.) Reading the source is the only real check on a script you are about to give `sudo` to. Nothing the script prints about itself, including the dry run below, can substitute for it, because a script that meant you harm would print whatever you wanted to hear. This one is a few hundred lines with comments on every step, and it is short on purpose.
-
-### 4. Preview it on your machine
+### 4. Run it
 
 ```sh
-bash setup-writerdeck.sh --dry-run
-```
-
-Once you trust the script, this shows what it will do on *this* machine: which architecture it detected, which release it will fetch, what it will write to `~/.xinitrc` and `~/.bash_profile` with your username filled in, and whether it thinks a desktop is installed. It changes nothing, and it runs on any machine, so you can see the plan on your laptop first. It is a preview, not a proof: it is the script describing itself.
-
-### 5. Run it
-
-```sh
-bash setup-writerdeck.sh
+bash setup-writerdeck.sh --poweroff-on-exit
 ```
 
 Run it as your ordinary user, not with `sudo`; it asks for your password itself where it needs root. Installing Xorg on a fresh Lite image is the slow part, several minutes on an older Pi.
 
-### 6. Reboot
+### 5. Reboot
 
 ```sh
 sudo reboot
 ```
 
-The Pi comes back up, logs you in, and opens WareWoolf. That's it.
+The Pi comes back up, logs you in, and opens WareWoolf. That's it!
 
 ### Options
 
@@ -384,4 +334,4 @@ The `xset` lines in `~/.xinitrc` stop X from blanking the screen after ten minut
 
 **The keys on my keyboard are not what WareWoolf expects.** Open the Shortcut Helper (Ctrl+H) and rebind them; it accepts whatever key names or codes a custom keyboard sends.
 
-**Something else went wrong.** Welcome to tinkering with Linux. The [WareWoolf issue tracker](https://github.com/brsloan/warewoolf/issues) and [writerdeck.org](https://www.writerdeck.org) are both good places to ask.
+**Something else went wrong.** Welcome to tinkering with Linux. The [WareWoolf issue tracker](https://github.com/brsloan/warewoolf/issues) is a good place to ask.
